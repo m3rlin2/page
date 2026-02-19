@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>TSW Büro</title>
+  </head>
+  <body>
+    <div style="font-family: Helvetica; font-weight: bold; font-size: x-large;">Büro Klima<div id="temp"></div></div>
+       
+    <iframe src="https://api.thingspeak.com/channels/460676/charts/1?title=Temperatur%2048h&amp;yaxis=%20&amp;width=900&amp;days=2&amp;round=1&amp;dynamic=true&amp;update=60" width="100%" height="300px" frameborder="0"></iframe>
+        
+    <iframe src="https://api.thingspeak.com/channels/460676/charts/1?title=Temperatur&amp;yaxis=%20&amp;width=900&amp;days=365&amp;round=1&amp;median=30&amp;dynamic=true&amp;update=60" width="100%" height="300px" frameborder="0"></iframe>
+
+    <iframe src="https://api.thingspeak.com/channels/460676/charts/2?title=Luftfeuchte%2024h&amp;
+    yaxis=%20&amp;width=900&amp;days=1&amp;round=0&amp;dynamic=true&amp;update=60" width="100%" height="300px" frameborder="0"></iframe>
+    
+    <iframe src="https://api.thingspeak.com/channels/460676/charts/2?title=Luftfeuchte&amp;
+    yaxis=%20&amp;width=900&amp;days=365&amp;round=0&amp;median=30&amp;dynamic=true&amp;update=60" width="100%" height="300px" frameborder="0"></iframe>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script>
+  $.getJSON('https://api.thingspeak.com/channels/460676/feed/last.json', function(data) {
+		var p;
+		// get the data point
+		p = data.field1;
+	
+		if (p)
+		{
+			p = Math.round(p*10)/10;
+			document.getElementById("temp").innerHTML = p +'°';
+      var titles = document.getElementsByTagName("TITLE");   
+      titles[0].innerHTML = p + "° TSW Büro";
+		}
+    else
+    {
+      document.getElementById("temp").innerHTML = "??";
+    }
+
+		});
+    
+    var myVar = setInterval(myTimer, 15000);
+    function myTimer() {
+      $.getJSON('https://api.thingspeak.com/channels/460676/feed/last.json', function(data) {
+        var p;
+        // get the data point
+        p = data.field1;
+      
+        if (p)
+        {
+          p = Math.round(p*10)/10;
+          document.getElementById("temp").innerHTML = p +'°';
+          var titles = document.getElementsByTagName("TITLE");   
+          titles[0].innerHTML = p + "° TSW Büro";
+        }
+        else
+        {
+          document.getElementById("temp").innerHTML = "??";
+        }
+
+      });
+    }     
+</script>
+
+  </body>
+</html>
